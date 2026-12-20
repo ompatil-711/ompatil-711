@@ -83,6 +83,8 @@ transaction-backed database workflows; bulk Excel imports with ExcelJS and PDF i
 
 <img src="assets/activity.svg" width="100%" alt="Contributions to date as a running total, with counts of contributions, public repositories, products live and years building." />
 
+<img src="assets/building.svg" width="100%" alt="The last 12 months of contributions drawn as a building under construction, with a tower crane and a crew laying the newest blocks." />
+
 <br />
 
 <img src="assets/s-contact.svg" width="100%" alt="05 Contact" />
