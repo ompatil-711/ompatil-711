@@ -1,48 +1,152 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280">
-  <rect width="1200" height="280" rx="18" fill="#151515"/>
-  <rect x="1" y="1" width="1198" height="278" rx="17" fill="none" stroke="#303030"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-labelledby="t d">
+  <title id="t">Hi, I'm Om Patil, full-stack software developer</title>
+  <desc id="d">A dusk landscape with a striped setting sun, twinkling stars, mountains and pine trees. Text reads: Hi, I'm Om Patil. Full-stack software developer. React, TypeScript, Node.js, PostgreSQL. Building things that work together.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d0a1f"/>
+      <stop offset="0.38" stop-color="#2a1545"/>
+      <stop offset="0.66" stop-color="#7a2e5e"/>
+      <stop offset="0.86" stop-color="#d4646a"/>
+      <stop offset="1" stop-color="#f6a56b"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe29a"/>
+      <stop offset="0.55" stop-color="#ffab6b"/>
+      <stop offset="1" stop-color="#ff6f91"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffb37a" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffb37a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a3d72"/>
+      <stop offset="1" stop-color="#5b2a63"/>
+    </linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a2159"/>
+      <stop offset="1" stop-color="#2d1440"/>
+    </linearGradient>
+    <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6a56b" stop-opacity="0"/>
+      <stop offset="1" stop-color="#f6a56b" stop-opacity="0.22"/>
+    </linearGradient>
+    <mask id="sunStripes" maskUnits="userSpaceOnUse" x="760" y="100" width="300" height="240">
+      <rect x="760" y="100" width="300" height="240" fill="#fff"/>
+      <rect x="760" y="214" width="300" height="4" fill="#000"/>
+      <rect x="760" y="228" width="300" height="6" fill="#000"/>
+      <rect x="760" y="244" width="300" height="8" fill="#000"/>
+      <rect x="760" y="262" width="300" height="10" fill="#000"/>
+    </mask>
+    <path id="pine" d="M0 -100 L12 -74 L6 -74 L20 -48 L10 -48 L28 -18 L4 -18 L4 0 L-4 0 L-4 -18 L-28 -18 L-10 -48 L-20 -48 L-6 -74 L-12 -74 Z"/>
+    <clipPath id="frame"><rect width="1200" height="380" rx="18"/></clipPath>
+    <clipPath id="type1"><rect x="70" y="170" height="40" width="0">
+      <animate attributeName="width" values="0;520;520;0;0" keyTimes="0;0.12;0.29;0.31;1" dur="12s" begin="0.8s" repeatCount="indefinite"/>
+    </rect></clipPath>
+    <clipPath id="type2"><rect x="70" y="170" height="40" width="0">
+      <animate attributeName="width" values="0;0;720;720;0;0" keyTimes="0;0.333;0.47;0.62;0.64;1" dur="12s" begin="0.8s" repeatCount="indefinite"/>
+    </rect></clipPath>
+    <clipPath id="type3"><rect x="70" y="170" height="40" width="0">
+      <animate attributeName="width" values="0;0;600;600;0;0" keyTimes="0;0.666;0.79;0.96;0.98;1" dur="12s" begin="0.8s" repeatCount="indefinite"/>
+    </rect></clipPath>
+  </defs>
 
-  <path d="M42 42h40M42 42v40M1158 238h-40M1158 238v-40"
-        fill="none" stroke="#C7A76C" stroke-width="2"/>
+  <style>
+    .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
+    .mono { font-family: ui-monospace, 'SFMono-Regular', 'Cascadia Code', Consolas, Menlo, monospace; }
+    .tw { animation: tw 3s ease-in-out infinite; }
+    @keyframes tw { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    .s2 { animation-delay: .7s; } .s3 { animation-delay: 1.4s; } .s4 { animation-delay: 2.1s; } .s5 { animation-delay: 2.6s; }
+    .rise { animation: rise 1s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .sunwrap { animation: sunrise 2.4s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes sunrise { from { transform: translateY(40px); } to { transform: none; } }
+    .shoot { animation: shoot 9s linear 3s infinite; opacity: 0; }
+    @keyframes shoot {
+      0% { opacity: 0; transform: translate(0, 0); }
+      2% { opacity: 1; }
+      9% { opacity: 0; transform: translate(-260px, 110px); }
+      100% { opacity: 0; transform: translate(-260px, 110px); }
+    }
+    .bird { animation: fly 26s linear infinite; }
+    @keyframes fly { from { transform: translateX(0); } to { transform: translateX(-1400px); } }
+    @media (prefers-reduced-motion: reduce) {
+      .tw, .rise, .sunwrap, .shoot, .bird { animation: none; }
+    }
+  </style>
 
-  <rect x="64" y="83" width="86" height="86" rx="18"
-        fill="#202020" stroke="#48402F"/>
-  <text x="107" y="138" text-anchor="middle"
-        font-family="Arial,Helvetica,sans-serif"
-        font-size="33" font-weight="700" fill="#F5F2EC">OP</text>
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="380" fill="url(#sky)"/>
 
-  <text x="181" y="94" font-family="Arial,Helvetica,sans-serif"
-        font-size="12" letter-spacing="4" fill="#C7A76C">
-    SOFTWARE DEVELOPER
-  </text>
+    <!-- stars -->
+    <g fill="#fff">
+      <circle class="tw" cx="60" cy="40" r="1.4"/>
+      <circle class="tw s2" cx="140" cy="92" r="1"/>
+      <circle class="tw s3" cx="230" cy="30" r="1.6"/>
+      <circle class="tw s4" cx="310" cy="70" r="1"/>
+      <circle class="tw s5" cx="420" cy="24" r="1.3"/>
+      <circle class="tw" cx="505" cy="96" r="1"/>
+      <circle class="tw s3" cx="590" cy="46" r="1.5"/>
+      <circle class="tw s2" cx="670" cy="18" r="1"/>
+      <circle class="tw s4" cx="740" cy="70" r="1.2"/>
+      <circle class="tw s5" cx="820" cy="34" r="1.6"/>
+      <circle class="tw" cx="905" cy="58" r="1"/>
+      <circle class="tw s2" cx="985" cy="22" r="1.4"/>
+      <circle class="tw s3" cx="1060" cy="80" r="1"/>
+      <circle class="tw s4" cx="1130" cy="40" r="1.5"/>
+      <circle class="tw s5" cx="1175" cy="100" r="1"/>
+      <circle class="tw s2" cx="365" cy="120" r="0.9"/>
+      <circle class="tw s4" cx="1010" cy="120" r="0.9"/>
+      <circle class="tw" cx="30" cy="130" r="0.9"/>
+    </g>
+    <g class="shoot">
+      <line x1="1080" y1="30" x2="1130" y2="10" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+    </g>
 
-  <text x="176" y="157" font-family="Arial,Helvetica,sans-serif"
-        font-size="66" font-weight="700" letter-spacing="-3" fill="#F5F2EC">
-    Om Patil.
-  </text>
+    <!-- sun -->
+    <circle cx="905" cy="215" r="150" fill="url(#sunGlow)"/>
+    <g class="sunwrap">
+      <circle cx="905" cy="215" r="86" fill="url(#sun)" mask="url(#sunStripes)"/>
+    </g>
 
-  <text x="181" y="191" font-family="Arial,Helvetica,sans-serif"
-        font-size="17" fill="#AAA69F">
-    Thoughtful software. From interface to infrastructure.
-  </text>
+    <!-- birds -->
+    <g class="bird" fill="none" stroke="#2a1036" stroke-width="2" stroke-linecap="round">
+      <path d="M1250 120 q6 -6 12 0 q6 -6 12 0"/>
+      <path d="M1285 135 q5 -5 10 0 q5 -5 10 0"/>
+      <path d="M1270 150 q4 -4 8 0 q4 -4 8 0"/>
+    </g>
 
-  <path d="M830 79v122" stroke="#343434"/>
+    <!-- mountains -->
+    <path d="M0 262 L90 214 L170 240 L280 176 L380 230 L470 196 L560 244 L640 206 L730 250 L820 222 L930 262 L1010 210 L1100 244 L1200 200 V380 H0 Z" fill="url(#far)" opacity=".9"/>
+    <rect y="200" width="1200" height="110" fill="url(#haze)"/>
+    <path d="M0 300 L120 246 L210 282 L330 232 L450 292 L560 252 L690 300 L800 262 L900 304 L1020 250 L1120 290 L1200 268 V380 H0 Z" fill="url(#mid)"/>
+    <path d="M0 336 Q200 308 420 330 T820 322 T1200 316 V380 H0 Z" fill="#1a0b26"/>
 
-  <g font-family="Arial,Helvetica,sans-serif" font-size="12"
-     letter-spacing="2" fill="#B8B3AA">
-    <text x="870" y="106">INTERFACES</text>
-    <text x="870" y="146">SERVICES</text>
-    <text x="870" y="186">DATA</text>
+    <!-- pines -->
+    <g fill="#12071c">
+      <use xlink:href="#pine" transform="translate(40 350) scale(1.1)"/>
+      <use xlink:href="#pine" transform="translate(78 352) scale(.8)"/>
+      <use xlink:href="#pine" transform="translate(112 350) scale(1.3)"/>
+      <use xlink:href="#pine" transform="translate(150 354) scale(.7)"/>
+      <use xlink:href="#pine" transform="translate(600 346) scale(.6)"/>
+      <use xlink:href="#pine" transform="translate(626 348) scale(.8)"/>
+      <use xlink:href="#pine" transform="translate(1040 344) scale(.9)"/>
+      <use xlink:href="#pine" transform="translate(1075 348) scale(1.25)"/>
+      <use xlink:href="#pine" transform="translate(1112 346) scale(.85)"/>
+      <use xlink:href="#pine" transform="translate(1150 350) scale(1.4)"/>
+      <use xlink:href="#pine" transform="translate(1186 352) scale(.9)"/>
+    </g>
+    <rect y="356" width="1200" height="24" fill="#12071c"/>
+
+    <!-- text -->
+    <g class="rise">
+      <text x="72" y="92" class="mono" font-size="17" fill="#ffd3b5" opacity=".85">~/ompatil · Nagpur, India</text>
+      <text x="68" y="152" class="sans" font-size="58" font-weight="800" fill="#fff4ea" letter-spacing="-1">Hi, I'm Om Patil</text>
+    </g>
+    <g class="mono" font-size="25" font-weight="600">
+      <text x="72" y="199" fill="#ffc6a8" clip-path="url(#type1)">Full-Stack Software Developer_</text>
+      <text x="72" y="199" fill="#ffc6a8" clip-path="url(#type2)">React · TypeScript · Node.js · PostgreSQL_</text>
+      <text x="72" y="199" fill="#ffc6a8" clip-path="url(#type3)">Building things that work together_</text>
+    </g>
   </g>
-
-  <g fill="#C7A76C">
-    <circle cx="1118" cy="101" r="3"/>
-    <circle cx="1118" cy="141" r="3"/>
-    <circle cx="1118" cy="181" r="3"/>
-  </g>
-
-  <text x="64" y="245" font-family="Arial,Helvetica,sans-serif"
-        font-size="10" letter-spacing="2" fill="#76716A">
-    FULL STACK / ENGINEERING / PROBLEM SOLVING
-  </text>
+  <rect x="0.5" y="0.5" width="1199" height="379" rx="18" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
 </svg>
