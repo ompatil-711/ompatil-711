@@ -11,6 +11,6 @@
 
 <text x="40" y="45" class="mo acc" font-size="15">04</text>
 <text x="78" y="46" class="se" font-size="28" fill="#ece7df">Activity</text>
-<line x1="208" y1="38" x2="832.2" y2="38" stroke="#25272c"/>
-<text x="960" y="43" class="lbl" text-anchor="end">UPDATED DAILY</text>
+<line x1="208" y1="38" x2="823.6" y2="38" stroke="#25272c"/>
+<text x="960" y="43" class="lbl" text-anchor="end">UPDATED HOURLY</text>
 </svg>
