@@ -32,7 +32,6 @@ const PROFILE = {
     ["s-experience", "Experience", "changelog, newest first"],
     ["s-stack", "Stack", "what I build with"],
     ["s-activity", "Activity", "updated hourly"],
-    ["s-contact", "Contact", "open to new roles"],
   ],
   // Newest first. now: true marks the current role.
   log: [
@@ -531,13 +530,28 @@ function buildingSite(list, today) {
     `<g transform="scale(${n2(K)})">${s}</g>`);
 }
 
+// ---------- contact, the closing card ----------
+
+function contact() {
+  const W = 1000, H = 276;
+  const body = `<text x="40" y="50" class="lbl acc">05 · CONTACT</text>
+<text x="40" y="122" class="se" font-size="50" fill="${C.ink}">Let’s build something</text>
+<text x="40" y="178" class="se" font-size="50" font-style="italic" fill="${C.mute}">that holds up.</text>
+<line x1="40" y1="214" x2="960" y2="214" stroke="${C.line}"/>
+<circle cx="47" cy="244" r="5" fill="${C.acc}" class="pulse"/>
+<text x="62" y="249" class="mo" font-size="15" fill="${C.ink}" letter-spacing=".06em">OPEN TO NEW ROLES</text>
+<text x="960" y="249" class="mo" font-size="15" fill="${C.mute}" text-anchor="end" letter-spacing=".06em">${esc(PROFILE.place.toUpperCase())} · ONSITE OR REMOTE</text>`;
+  return card(W, H, `Let's build something that holds up. Open to new roles, ${PROFILE.place}, onsite or remote.`, body,
+    `.pulse{animation:pulse 1.8s ease-in-out infinite}@keyframes pulse{50%{opacity:.2}}`);
+}
+
 // ---------- footer ----------
 
-function footer(today) {
+function footer() {
   const W = 1000, H = 64;
   const body = `<text x="40" y="38" class="lbl">${esc(PROFILE.name.toUpperCase())} — END OF SHEET</text>
-<text x="960" y="38" class="lbl" text-anchor="end">LAST UPDATED ${today} · BUILT BY A SCRIPT IN THIS REPO</text>`;
-  return card(W, H, `Last updated ${today}`, body);
+<text x="960" y="38" class="lbl" text-anchor="end">THANKS FOR READING</text>`;
+  return card(W, H, "End of sheet. Thanks for reading.", body);
 }
 
 // ---------- main ----------
@@ -552,7 +566,8 @@ const files = {
   "building.svg": buildingSite(list, today),
   "experience.svg": changelog(),
   "stack.svg": stackSheet(),
-  "footer.svg": footer(today),
+  "contact.svg": contact(),
+  "footer.svg": footer(),
 };
 PROFILE.sections.forEach(([file, title, caption], i) => { files[`${file}.svg`] = strip(i + 1, title, caption); });
 for (const [name, svg] of Object.entries(files)) writeFileSync(`${OUT_DIR}/${name}`, svg);
