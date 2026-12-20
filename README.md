@@ -1,244 +1,96 @@
-<p align="center">
-  <img src="./header.svg" width="100%" alt="Hi, I'm Om Patil, full-stack software developer. React, TypeScript, Node.js, PostgreSQL." />
-</p>
+<img src="assets/header.svg" width="100%" alt="Om Patil, full-stack software developer. Now: Junior Software Developer at JoinWith, Nagpur, India." />
 
 <p align="center">
-  <a href="https://ompatil.site"><img src="https://img.shields.io/badge/Portfolio-ompatil.site-ff79c6?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
-  <a href="https://www.linkedin.com/in/om-patil-57820a248/"><img src="https://img.shields.io/badge/LinkedIn-Om%20Patil-0A66C2?style=for-the-badge" alt="LinkedIn" /></a>
-  <a href="https://leetcode.com/u/ompatilll/"><img src="https://img.shields.io/badge/LeetCode-ompatilll-FFA116?style=for-the-badge&logo=leetcode&logoColor=black" alt="LeetCode" /></a>
-  <a href="mailto:ompatilll.001@gmail.com"><img src="https://img.shields.io/badge/Email-Say%20hello-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
+  <a href="https://ompatil.site"><b>ompatil.site</b></a> &nbsp;/&nbsp;
+  <a href="https://www.linkedin.com/in/om-patil-57820a248/">LinkedIn</a> &nbsp;/&nbsp;
+  <a href="https://leetcode.com/u/ompatilll/">LeetCode</a> &nbsp;/&nbsp;
+  <a href="mailto:ompatilll.001@gmail.com">ompatilll.001@gmail.com</a>
 </p>
 
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=ompatil-711&label=Profile%20views&color=bd93f9&style=flat-square" alt="Profile views" />
-  <a href="https://github.com/ompatil-711?tab=followers"><img src="https://img.shields.io/github/followers/ompatil-711?label=Followers&color=ff79c6&style=flat-square" alt="Followers" /></a>
-  <a href="https://github.com/ompatil-711?tab=repositories"><img src="https://img.shields.io/github/stars/ompatil-711?label=Stars&color=ffb86c&style=flat-square" alt="Stars" /></a>
-</p>
-
-<br />
-
-<table>
-<tr>
-<td width="58%" valign="top">
-
-### 👋 About me
-
-I'm a **full-stack software developer** who builds the whole path: the screen, the API,
-the database and the parts in between. I work mainly with **React, TypeScript, Node.js and PostgreSQL**.
+I build the whole path: the screen, the API, the database and the parts in between.
+Most days that means **React and TypeScript** on the front, **Node.js and PostgreSQL** behind it.
 
 The problems I enjoy most are where systems meet: a request that arrives twice, a worker
 that restarts halfway through a job, a secret that should never reach a log.
 
-</td>
-<td width="42%" valign="top">
-
-### ⚡ Right now
-
-- 💼 **Junior Software Developer** at JoinWith, Nagpur
-- 🎓 **B.Tech CSE**, VIT · 2026 · CGPA 8.47
-- 🧩 Practising **DSA in C++** on [LeetCode](https://leetcode.com/u/ompatilll/)
-- 💬 Ask me about **Node.js, queues and PostgreSQL**
-
-</td>
-</tr>
-</table>
-
 <br />
 
-## 🚀 Projects
+<img src="assets/s-work.svg" width="100%" alt="01 Selected work" />
 
 <table>
 <tr>
 <td width="33%" valign="top">
 
-### 🔍 TracePilot
-
+**TracePilot**<br />
 <sub>Error tracking for Node.js apps</sub>
 
-- Groups repeated errors into one issue
-- Removes secrets before storing them
-- Counts every event exactly once
-- AI explanations from past fixes
+Groups repeated errors into one issue, strips secrets before anything is stored,
+counts every event exactly once, and explains new errors using past fixes.
 
-`Node.js` `PostgreSQL` `Redis`
+<sub><code>node.js</code> <code>postgresql</code> <code>redis</code></sub>
 
-[**Live app ↗**](https://tracepilot-tan.vercel.app) · [Code](https://github.com/ompatil-711/TracePilot)
+[Live demo ↗](https://tracepilot-tan.vercel.app/demo) &nbsp; [Source](https://github.com/ompatil-711/TracePilot)
 
 </td>
 <td width="33%" valign="top">
 
-### 💬 ZenChat
+**ZenChat**<br />
+<sub>Real-time messaging</sub>
 
-<sub>Real-time messaging app</sub>
+Separate user, chat and mail services. Live chat over Socket.IO, email OTP
+sign-in with JWT, and a RabbitMQ worker that retries and dead-letters failed mail.
 
-- User, Chat and Mail services
-- Live chat over Socket.IO
-- Email OTP sign-in with JWT
-- RabbitMQ worker with retries
+<sub><code>next.js</code> <code>socket.io</code> <code>rabbitmq</code></sub>
 
-`Next.js` `Socket.IO` `RabbitMQ`
-
-[**Live app ↗**](https://zenchat.online) · [Code](https://github.com/ompatil-711/ZenChat)
+[Live app ↗](https://zenchat.online) &nbsp; [Source](https://github.com/ompatil-711/ZenChat)
 
 </td>
 <td width="33%" valign="top">
 
-### 🌾 Agro-Aid
-
+**Agro-Aid**<br />
 <sub>Farming information, within reach</sub>
 
-- Led the frontend for the team
-- Live weather and 5-day forecasts
-- Crop and fertilizer predictions
-- Multilingual, validated forms
+Led the frontend for a team project: live weather and five-day forecasts,
+crop and fertilizer predictions, multilingual pages and validated forms.
 
-`JavaScript` `CSS` `REST APIs`
+<sub><code>javascript</code> <code>css</code> <code>rest apis</code></sub>
 
-[**Live app ↗**](https://ompatil-711.github.io/Agro-Aid-Portfolio/) · [Code](https://github.com/ompatil-711/Agro-Aid-Portfolio)
+[Live app ↗](https://ompatil-711.github.io/Agro-Aid-Portfolio/) &nbsp; [Source](https://github.com/ompatil-711/Agro-Aid-Portfolio)
 
 </td>
 </tr>
 </table>
 
-<p align="right"><a href="https://github.com/ompatil-711?tab=repositories">See all repositories →</a></p>
+<p align="right"><sub><a href="https://github.com/ompatil-711?tab=repositories">All repositories →</a></sub></p>
 
-## 💼 Experience
+<img src="assets/s-experience.svg" width="100%" alt="02 Experience" />
 
-<table>
-<tr>
-<td width="34%" valign="top">
+<img src="assets/experience.svg" width="100%" alt="Experience and education, newest first: Junior Software Developer at JoinWith since June 2026; Full Stack Developer Intern at JoinWith, March to June 2026; B.Tech CSE at VIT, 2026; social volunteer, December 2025; Marathi Club logistics, 2024 to 2025; SmartBridge MERN certification." />
 
-### JoinWith
-
-**Junior Software Developer**<br />
-<sub>Nagpur · onsite · June 2026 – present</sub>
-
-**Full Stack Developer Intern**<br />
-<sub>Remote · March – June 2026</sub>
-
-</td>
-<td width="66%" valign="top">
-
-Building business software with **React 19, TypeScript, Node.js, Express 5 and PostgreSQL**:
-
-- 🖥️ Business interfaces and REST API integration
-- 🔐 Authentication, role-based access and API rate limiting
-- 🗄️ Transaction-backed database workflows
-- 📄 Bulk Excel imports (ExcelJS) and PDF invoices (PDFKit)
-
-</td>
-</tr>
-</table>
-
-## 🧰 Tech stack
-
-<table>
-<tr>
-<td width="20%"><b>Frontend</b></td>
-<td>
-<img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
-<img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js" />
-<img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
-<img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
-<img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
-<img src="https://img.shields.io/badge/CSS-1572B6?style=for-the-badge&logo=css&logoColor=white" alt="CSS" />
-<img src="https://img.shields.io/badge/Tailwind-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
-</td>
-</tr>
-<tr>
-<td><b>Backend</b></td>
-<td>
-<img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js" />
-<img src="https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express" />
-<img src="https://img.shields.io/badge/Socket.IO-010101?style=for-the-badge&logo=socketdotio&logoColor=white" alt="Socket.IO" />
-<img src="https://img.shields.io/badge/RabbitMQ-FF6600?style=for-the-badge&logo=rabbitmq&logoColor=white" alt="RabbitMQ" />
-<img src="https://img.shields.io/badge/BullMQ-DC382D?style=for-the-badge&logo=redis&logoColor=white" alt="BullMQ" />
-</td>
-</tr>
-<tr>
-<td><b>Databases</b></td>
-<td>
-<img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
-<img src="https://img.shields.io/badge/TypeORM-FE0803?style=for-the-badge&logo=typeorm&logoColor=white" alt="TypeORM" />
-<img src="https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white" alt="Redis" />
-<img src="https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB" />
-<img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL" />
-</td>
-</tr>
-<tr>
-<td><b>Tools &amp; cloud</b></td>
-<td>
-<img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git" />
-<img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
-<img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions" />
-<img src="https://img.shields.io/badge/Vitest-6E9F18?style=for-the-badge&logo=vitest&logoColor=white" alt="Vitest" />
-<img src="https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white" alt="Postman" />
-<img src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel" />
-<img src="https://img.shields.io/badge/Render-46E3B7?style=for-the-badge&logo=render&logoColor=black" alt="Render" />
-</td>
-</tr>
-<tr>
-<td><b>Languages</b></td>
-<td>
-<img src="https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white" alt="C++" />
-<img src="https://img.shields.io/badge/SQL-336791?style=for-the-badge&logo=postgresql&logoColor=white" alt="SQL" />
-</td>
-</tr>
-</table>
-
-## 📊 GitHub stats
-
-<p align="center">
-  <img height="180" src="https://raw.githubusercontent.com/ompatil-711/ompatil-711/main/metrics/rhythm.svg" alt="Coding rhythm: contributions by weekday, busiest month and best year" />
-  <img height="180" src="https://github-readme-stats.vercel.app/api/top-langs/?username=ompatil-711&layout=compact&langs_count=6&hide=jupyter%20notebook,dockerfile&card_width=320&bg_color=0d1117&title_color=ff79c6&text_color=c9d1d9&border_color=30363d&border_radius=12" alt="Most used languages" />
-</p>
-
-<p align="center">
-  <img width="560" src="https://raw.githubusercontent.com/ompatil-711/ompatil-711/main/metrics/galaxy.svg" alt="Contribution galaxy: one star for every day since joining GitHub, brighter for busier days" />
-</p>
-
-<table>
-<tr>
-<td width="50%" align="center" valign="top">
-
-**🗓️ Contributions calendar**
-
-<img src="https://raw.githubusercontent.com/ompatil-711/ompatil-711/main/metrics/calendar.svg" width="100%" alt="Isometric contributions calendar with current streak and commits per day" />
-
-</td>
-<td width="50%" align="center" valign="top">
-
-**⏰ Coding habits**
-
-<img src="https://raw.githubusercontent.com/ompatil-711/ompatil-711/main/metrics/habits.svg" width="100%" alt="Commit activity by time of day and by weekday, and recent language activity" />
-
-</td>
-</tr>
-</table>
-
-
-
-## 🎓 Education & more
-
-| Where | What | When |
-| :--- | :--- | :--- |
-| 🏛️ **Vellore Institute of Technology** | B.Tech, Computer Science and Engineering · CGPA 8.47 | 2026 |
-| 📜 **SmartBridge** | Full Stack Web Development (MERN) | Certification |
-| 🎭 **Marathi Club, VIT** | Logistics and vendors for a 500+ attendee festival, 15% budget surplus | 2024 – 2025 |
-| 🌱 **Social volunteer** | Organic farming awareness across five villages in Jalna | Dec 2025 |
+**At JoinWith** I build business software with React 19, TypeScript, Node.js, Express 5 and PostgreSQL:
+business interfaces wired to REST APIs; authentication, role-based access and rate limiting;
+transaction-backed database workflows; bulk Excel imports with ExcelJS and PDF invoices with PDFKit.
 
 <br />
 
-<div align="center">
+<img src="assets/s-stack.svg" width="100%" alt="03 Stack" />
 
-### 🤝 Let's build something
+<img src="assets/stack.svg" width="100%" alt="Frontend: React, Next.js, TypeScript, JavaScript, Tailwind CSS, HTML and CSS. Backend: Node.js, Express, Socket.IO, RabbitMQ, BullMQ, REST APIs. Data: PostgreSQL, Redis, TypeORM, MongoDB, MySQL, SQL. Tooling: Git, Docker, GitHub Actions, Vitest, Postman, Vercel and Render." />
 
-Have a role, a project, or an interesting problem? I'm happy to talk.
+<br />
 
-<a href="mailto:ompatilll.001@gmail.com"><b>ompatilll.001@gmail.com</b></a> &nbsp;·&nbsp;
-<a href="https://ompatil.site">ompatil.site</a> &nbsp;·&nbsp;
-<a href="https://www.linkedin.com/in/om-patil-57820a248/">LinkedIn</a>
+<img src="assets/s-activity.svg" width="100%" alt="04 Activity" />
 
-</div>
+<img src="assets/activity.svg" width="100%" alt="Contributions to date as a running total, with counts of contributions, public repositories, products live and years building." />
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:7a2e5e,50:d4646a,100:f6a56b&height=110&section=footer" width="100%" alt="" />
+<br />
+
+<img src="assets/s-contact.svg" width="100%" alt="05 Contact" />
+
+<p align="center">
+  Have a role, a project or an interesting problem? Write to me.<br /><br />
+  <a href="mailto:ompatilll.001@gmail.com"><b>ompatilll.001@gmail.com</b></a><br />
+  <sub><a href="https://ompatil.site">ompatil.site</a> &nbsp;/&nbsp; <a href="https://www.linkedin.com/in/om-patil-57820a248/">LinkedIn</a> &nbsp;/&nbsp; <a href="https://leetcode.com/u/ompatilll/">LeetCode</a></sub>
+</p>
+
+<img src="assets/footer.svg" width="100%" alt="" />
