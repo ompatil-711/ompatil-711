@@ -62,7 +62,7 @@ that restarts halfway through a job, a secret that should never reach a log.
 
 `Node.js` `PostgreSQL` `Redis`
 
-[**Live demo ↗**](https://tracepilot-tan.vercel.app/demo) · [Code](https://github.com/ompatil-711/TracePilot)
+[**Live app ↗**](https://tracepilot-tan.vercel.app) · [Code](https://github.com/ompatil-711/TracePilot)
 
 </td>
 <td width="33%" valign="top">
