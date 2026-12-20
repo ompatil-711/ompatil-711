@@ -49,45 +49,52 @@ that restarts halfway through a job, a secret that should never reach a log.
 
 <table>
 <tr>
-<td width="33%" valign="top" align="center">
-<a href="https://github.com/ompatil-711/TracePilot"><img src="./assets/tracepilot.svg" width="100%" alt="TracePilot: error tracking for Node.js apps" /></a>
-</td>
-<td width="33%" valign="top" align="center">
-<a href="https://github.com/ompatil-711/ZenChat"><img src="./assets/zenchat.svg" width="100%" alt="ZenChat: real-time messaging app" /></a>
-</td>
-<td width="33%" valign="top" align="center">
-<a href="https://github.com/ompatil-711/Agro-Aid-Portfolio"><img src="./assets/agro-aid.svg" width="100%" alt="Agro-Aid: farming information, within reach" /></a>
-</td>
-</tr>
-<tr>
-<td valign="top">
+<td width="33%" valign="top">
+
+### 🔍 TracePilot
+
+<sub>Error tracking for Node.js apps</sub>
 
 - Groups repeated errors into one issue
 - Removes secrets before storing them
 - Counts every event exactly once
 - AI explanations from past fixes
 
-<p align="center"><a href="https://tracepilot-tan.vercel.app/demo"><b>Live demo ↗</b></a> · <a href="https://github.com/ompatil-711/TracePilot">Code</a></p>
+`Node.js` `PostgreSQL` `Redis`
+
+[**Live demo ↗**](https://tracepilot-tan.vercel.app/demo) · [Code](https://github.com/ompatil-711/TracePilot)
 
 </td>
-<td valign="top">
+<td width="33%" valign="top">
+
+### 💬 ZenChat
+
+<sub>Real-time messaging app</sub>
 
 - User, Chat and Mail services
 - Live chat over Socket.IO
 - Email OTP sign-in with JWT
 - RabbitMQ worker with retries
 
-<p align="center"><a href="https://zenchat.online"><b>Live app ↗</b></a> · <a href="https://github.com/ompatil-711/ZenChat">Code</a></p>
+`Next.js` `Socket.IO` `RabbitMQ`
+
+[**Live app ↗**](https://zenchat.online) · [Code](https://github.com/ompatil-711/ZenChat)
 
 </td>
-<td valign="top">
+<td width="33%" valign="top">
+
+### 🌾 Agro-Aid
+
+<sub>Farming information, within reach</sub>
 
 - Led the frontend for the team
 - Live weather and 5-day forecasts
 - Crop and fertilizer predictions
 - Multilingual, validated forms
 
-<p align="center"><a href="https://ompatil-711.github.io/Agro-Aid-Portfolio/"><b>Live app ↗</b></a> · <a href="https://github.com/ompatil-711/Agro-Aid-Portfolio">Code</a></p>
+`JavaScript` `CSS` `REST APIs`
+
+[**Live app ↗**](https://ompatil-711.github.io/Agro-Aid-Portfolio/) · [Code](https://github.com/ompatil-711/Agro-Aid-Portfolio)
 
 </td>
 </tr>
@@ -186,9 +193,24 @@ Building business software with **React 19, TypeScript, Node.js, Express 5 and P
   <img height="180" src="https://github-readme-stats.vercel.app/api/top-langs/?username=ompatil-711&layout=compact&langs_count=6&hide=jupyter%20notebook,dockerfile&card_width=320&bg_color=0d1117&title_color=ff79c6&text_color=c9d1d9&border_color=30363d&border_radius=12" alt="Most used languages" />
 </p>
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/ompatil-711/ompatil-711/main/metrics/overview.svg" alt="Activity overview, isometric contribution calendar and coding habits" />
-</p>
+<table>
+<tr>
+<td width="50%" align="center" valign="top">
+
+**🗓️ Contributions calendar**
+
+<img src="https://raw.githubusercontent.com/ompatil-711/ompatil-711/main/metrics/calendar.svg" width="100%" alt="Isometric contributions calendar with current streak and commits per day" />
+
+</td>
+<td width="50%" align="center" valign="top">
+
+**⏰ Coding habits**
+
+<img src="https://raw.githubusercontent.com/ompatil-711/ompatil-711/main/metrics/habits.svg" width="100%" alt="Commit activity by time of day and by weekday, and recent language activity" />
+
+</td>
+</tr>
+</table>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ompatil-711/ompatil-711/output/github-snake-dark.svg" />
