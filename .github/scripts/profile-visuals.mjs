@@ -1,30 +1,93 @@
-// Draws every GitHub contribution since the account was created:
-//   metrics/galaxy.svg     one star per day, spiralling out from day one
-//   metrics/rhythm.svg     which weekday, month and year you code the most
-// Run by .github/workflows/metrics.yml. No dependencies (Node 20+).
+// Builds every picture in the profile README, in one consistent style.
+// Run by .github/workflows/metrics.yml once a day. No dependencies (Node 20+).
 //
 //   GH_TOKEN  personal access token (no scopes needed)
-//   GH_LOGIN  GitHub username   (default: ompatil-711)
-//   OUT_DIR   output folder     (default: metrics)
-//   DATA      optional JSON {createdAt, days:[{date,count}]} to use instead of the API
+//   GH_LOGIN  GitHub username (default: ompatil-711)
+//   OUT_DIR   output folder   (default: assets)
+//   DATA      optional JSON {createdAt, repos, days:[{date,count}]} to use instead of the API
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const LOGIN = process.env.GH_LOGIN || "ompatil-711";
-const OUT_DIR = process.env.OUT_DIR || "metrics";
+const OUT_DIR = process.env.OUT_DIR || "assets";
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const W = 480, H = 400;
+
+// Things only you know. Edit freely.
+const PROFILE = {
+  name: "Om Patil",
+  role: "Full-stack software developer.",
+  now: "Junior Software Developer at JoinWith",
+  place: "Nagpur, India",
+  coords: "21.15°N 79.09°E",
+  spec: [
+    ["Focus", "Node.js · PostgreSQL · queues"],
+    ["Front", "React · TypeScript · Next.js"],
+    ["Degree", "B.Tech CSE, VIT · 2026"],
+    ["Open to", "Backend & full-stack roles"],
+  ],
+  productsLive: 3,
+  // Section strips: [file, title, caption on the right]
+  sections: [
+    ["s-work", "Selected work", "3 projects · all live"],
+    ["s-experience", "Experience", "changelog, newest first"],
+    ["s-stack", "Stack", "what I build with"],
+    ["s-activity", "Activity", "updated daily"],
+    ["s-contact", "Contact", "open to new roles"],
+  ],
+  // Newest first. now: true marks the current role.
+  log: [
+    { when: "2026.06 — now", what: "Junior Software Developer", where: "JoinWith · Nagpur, onsite", now: true },
+    { when: "2026.03 — 06", what: "Full Stack Developer Intern", where: "JoinWith · remote" },
+    { when: "2026", what: "B.Tech, Computer Science and Engineering", where: "VIT · CGPA 8.47" },
+    { when: "2025.12", what: "Social volunteer", where: "Organic farming awareness across five villages, Jalna" },
+    { when: "2024 — 25", what: "Logistics and vendors, Marathi Club", where: "VIT · 500+ attendee festival, 15% budget surplus" },
+    { when: "cert.", what: "Full Stack Web Development (MERN)", where: "SmartBridge" },
+  ],
+  stack: [
+    ["Frontend", ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML · CSS"]],
+    ["Backend", ["Node.js", "Express", "Socket.IO", "RabbitMQ", "BullMQ", "REST APIs"]],
+    ["Data", ["PostgreSQL", "Redis", "TypeORM", "MongoDB", "MySQL", "SQL"]],
+    ["Tooling", ["Git", "Docker", "GitHub Actions", "Vitest", "Postman", "Vercel · Render"]],
+  ],
+  also: "Also: C++ for data structures and algorithms",
+};
+
+// ---------- style ----------
+
+const C = { bg: "#0e0f11", line: "#25272c", ink: "#ece7df", mute: "#8b8f98", dim: "#5d616a", acc: "#d7ff3e" };
+const SERIF = "Georgia,'Iowan Old Style','Times New Roman',serif";
+const MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace";
+const CSS = `.se{font-family:${SERIF}}.mo{font-family:${MONO}}
+.lbl{font-family:${MONO};font-size:13px;letter-spacing:.08em;fill:${C.mute}}
+.acc{fill:${C.acc}}`;
+
+const r1 = (n) => Math.round(n * 10) / 10;
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const ymd = (d) => d.toISOString().slice(0, 10);
+
+function card(w, h, title, body, extraCss = "") {
+  const m = 14; // crop marks, like a printed sheet
+  const marks = [[m, m, 1, 1], [w - m, m, -1, 1], [m, h - m, 1, -1], [w - m, h - m, -1, -1]]
+    .map(([x, y, sx, sy]) => `<path d="M${x} ${y + 9 * sy}V${y}H${x + 9 * sx}" stroke="${C.dim}" fill="none"/>`).join("");
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="t">
+<title id="t">${esc(title)}</title>
+<style>${CSS}
+${extraCss}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x=".5" y=".5" width="${w - 1}" height="${h - 1}" rx="10" fill="${C.bg}" stroke="${C.line}"/>
+${marks}
+${body}
+</svg>
+`;
+}
 
 // ---------- data ----------
 
 async function gql(query, variables) {
   const res = await fetch("https://api.github.com/graphql", {
     method: "POST",
-    headers: {
-      Authorization: `bearer ${process.env.GH_TOKEN}`,
-      "Content-Type": "application/json",
-      "User-Agent": "profile-visuals",
-    },
+    headers: { Authorization: `bearer ${process.env.GH_TOKEN}`, "Content-Type": "application/json", "User-Agent": "profile-readme" },
     body: JSON.stringify({ query, variables }),
   });
   const json = await res.json();
@@ -34,7 +97,10 @@ async function gql(query, variables) {
 
 async function fetchData() {
   if (!process.env.GH_TOKEN) throw new Error("GH_TOKEN is empty: check the secret name in metrics.yml");
-  const { user } = await gql("query($l:String!){user(login:$l){createdAt}}", { l: LOGIN });
+  const { user } = await gql(
+    "query($l:String!){user(login:$l){createdAt repositories(ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC){totalCount}}}",
+    { l: LOGIN },
+  );
   const days = [];
   for (let y = new Date(user.createdAt).getUTCFullYear(); y <= new Date().getUTCFullYear(); y++) {
     const data = await gql(
@@ -45,14 +111,9 @@ async function fetchData() {
     for (const week of data.user.contributionsCollection.contributionCalendar.weeks)
       for (const d of week.contributionDays) days.push({ date: d.date, count: d.contributionCount });
   }
-  return { createdAt: user.createdAt, days };
+  return { createdAt: user.createdAt, repos: user.repositories.totalCount, days };
 }
 
-const ymd = (d) => d.toISOString().slice(0, 10);
-const r1 = (n) => Math.round(n * 10) / 10;
-const monthName = (key) => `${MONTHS[+key.slice(5, 7) - 1]} ${key.slice(0, 4)}`;
-
-// Every day from the join date to today, in order, with its count.
 function timeline({ createdAt, days }, today) {
   const counts = new Map(days.map((d) => [d.date, d.count]));
   const list = [];
@@ -63,170 +124,181 @@ function timeline({ createdAt, days }, today) {
   return list;
 }
 
-function summary(list) {
-  let total = 0, active = 0, best = 0, longest = 0, run = 0;
-  for (const { c } of list) {
-    total += c;
-    if (c > 0) active++;
-    best = Math.max(best, c);
-    run = c > 0 ? run + 1 : 0;
-    longest = Math.max(longest, run);
+// ---------- header ----------
+
+function header(today) {
+  const W = 1000, H = 360;
+  const spec = PROFILE.spec.map(([k, v], i) => {
+    const y = 132 + i * 34;
+    return `<text x="606" y="${y}" class="lbl">${esc(k.toUpperCase())}</text>` +
+      `<text x="700" y="${y}" class="mo" font-size="14" fill="${C.ink}">${esc(v)}</text>` +
+      (i < PROFILE.spec.length - 1 ? `<line x1="606" y1="${y + 13}" x2="960" y2="${y + 13}" stroke="${C.line}"/>` : "");
+  }).join("");
+  let ix = 40;
+  const index = ["Work", "Experience", "Stack", "Activity", "Contact"].map((s, i) => {
+    const t = `<text x="${ix}" y="318" class="lbl"><tspan class="acc">0${i + 1}</tspan>  ${s.toUpperCase()}</text>`;
+    ix += (s.length + 4) * 9.2 + 36;
+    return t;
+  }).join("");
+  const rev = `REV. ${today.slice(0, 7).replace("-", ".")}`;
+
+  const body = `
+<text x="40" y="52" class="lbl">${esc(PROFILE.name.toUpperCase())} — PROFILE</text>
+<text x="960" y="52" class="lbl" text-anchor="end">${esc(PROFILE.place.toUpperCase())} · ${PROFILE.coords} · ${rev}</text>
+<line x1="40" y1="68" x2="960" y2="68" stroke="${C.line}"/>
+<line x1="40" y1="68" x2="960" y2="68" stroke="${C.acc}" stroke-width="2" class="rule"/>
+<text x="36" y="176" class="se" font-size="92" fill="${C.ink}" letter-spacing="-2">${esc(PROFILE.name)}</text>
+<text x="40" y="218" class="se" font-size="26" font-style="italic" fill="${C.mute}">${esc(PROFILE.role)}</text>
+<circle cx="46" cy="255" r="5" class="acc dot"/>
+<text x="60" y="260" class="mo" font-size="15" fill="${C.ink}">Now: ${esc(PROFILE.now)}</text>
+${spec}
+<line x1="40" y1="288" x2="960" y2="288" stroke="${C.line}"/>
+${index}`;
+  return card(W, H, `${PROFILE.name}, ${PROFILE.role} ${PROFILE.now}, ${PROFILE.place}.`, body, `
+.rule{stroke-dasharray:920;animation:draw 1.6s cubic-bezier(.6,0,.2,1) both}
+@keyframes draw{from{stroke-dashoffset:920}}
+.dot{animation:blink 2s ease-in-out infinite}@keyframes blink{50%{opacity:.2}}`);
+}
+
+// ---------- activity ----------
+
+function activity(list, repos, today) {
+  const W = 1000, H = 330;
+  let total = 0;
+  const cum = list.map(({ key, c }) => ({ key, v: (total += c) }));
+  const years = Math.max(1, Math.floor((Date.parse(today) - Date.parse(list[0].key)) / (365.25 * 864e5)));
+
+  const stats = [
+    [total.toLocaleString("en-US"), "contributions"],
+    [String(repos), "public repositories"],
+    [String(PROFILE.productsLive), "products live"],
+    [`${years}+`, years === 1 ? "year building" : "years building"],
+  ].map(([v, l], i) => {
+    const x = 40 + (i % 2) * 128, y = 118 + Math.floor(i / 2) * 104;
+    return `<text x="${x}" y="${y}" class="se" font-size="40" fill="${C.ink}">${v}</text>` +
+      `<text x="${x}" y="${y + 22}" class="lbl" font-size="11">${l.toUpperCase().replace(" ", "</text><text x=\"" + x + "\" y=\"" + (y + 37) + "\" class=\"lbl\" font-size=\"11\">")}</text>`;
+  }).join("");
+
+  // Running total: always climbs, so quiet months read as a pause, not a hole.
+  const x0 = 330, x1 = 940, yTop = 70, yBot = 262;
+  const n = cum.length - 1 || 1;
+  const X = (i) => x0 + ((x1 - x0) * i) / n;
+  const Y = (v) => yBot - ((yBot - yTop) * v) / Math.max(1, total);
+  const pts = cum.map(({ v }, i) => `${r1(X(i))} ${r1(Y(v))}`);
+  const line = "M" + pts.join("L");
+  const area = `${line}L${x1} ${yBot}L${x0} ${yBot}Z`;
+
+  const raw = Math.max(1, total) / 4, mag = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= raw);
+  const grid = [];
+  for (let v = step; v < total * 0.97; v += step) {
+    const y = r1(Y(v));
+    grid.push(`<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${C.line}" stroke-dasharray="2 4"/>` +
+      `<text x="${x1 + 8}" y="${y + 4}" class="mo" font-size="11" fill="${C.dim}">${v}</text>`);
   }
-  return { total, active, best, longest };
-}
+  const ticks = cum.map(({ key }, i) => (key.endsWith("-01-01") || i === 0
+    ? `<line x1="${r1(X(i))}" y1="${yBot}" x2="${r1(X(i))}" y2="${yBot + 6}" stroke="${C.dim}"/><text x="${r1(X(i))}" y="${yBot + 22}" class="mo" font-size="12" fill="${C.mute}" text-anchor="middle">${i === 0 ? MONTHS[+key.slice(5, 7) - 1] + " " + key.slice(0, 4) : key.slice(0, 4)}</text>`
+    : "")).join("");
 
-// Deterministic pseudo-random numbers, so the picture only changes when the data does.
-function rng(seed) {
-  return () => ((seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296);
-}
-
-const BASE_CSS = `text{font-family:'Segoe UI',Ubuntu,'Helvetica Neue',Arial,sans-serif}
-.h{font-size:20px;font-weight:700;fill:#fff}.sub{font-size:12px;fill:#b9a3c0}
-.sv{font-size:17px;font-weight:700;fill:url(#ac)}.sl{font-size:10.5px;fill:#9c8ab0;letter-spacing:.05em}
-.ft{font-size:11px;fill:#8f7fa3}`;
-
-const FRAME = (id) => `<defs>
-<linearGradient id="bg${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0a1f"/><stop offset="1" stop-color="#1c1235"/></linearGradient>
-<linearGradient id="ac" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff79c6"/><stop offset="1" stop-color="#f6a56b"/></linearGradient>
-<radialGradient id="glow"><stop offset="0" stop-color="#ffb4d9" stop-opacity=".55"/><stop offset="1" stop-color="#ff79c6" stop-opacity="0"/></radialGradient>
-</defs>
-<rect width="${W}" height="${H}" rx="14" fill="url(#bg${id})"/>
-<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="14" fill="none" stroke="#2f2652"/>`;
-
-function statRow(items, y) {
-  const colW = (W - 48) / items.length;
-  return items.map(([v, l], i) => {
-    const x = 24 + i * colW;
-    return `<text x="${r1(x)}" y="${y}" class="sv">${v}</text><text x="${r1(x)}" y="${y + 16}" class="sl">${l.toUpperCase()}</text>`;
+  const marks = [100, 250, 500, 750, 1000, 1500, 2000, 3000, 5000].filter((m) => m <= total).map((m, j) => {
+    const i = cum.findIndex(({ v }) => v >= m);
+    const x = r1(X(i)), y = r1(Y(cum[i].v));
+    return `<g class="mk" style="animation-delay:${1.2 + j * 0.25}s"><circle cx="${x}" cy="${y}" r="3.5" fill="${C.bg}" stroke="${C.acc}" stroke-width="1.5"/>` +
+      `<text x="${x - 8}" y="${y - 10}" class="mo" font-size="12" fill="${C.ink}" text-anchor="end">${m}th</text></g>`;
   }).join("");
+  const ex = r1(X(n)), ey = r1(Y(total));
+
+  const body = `
+<text x="40" y="44" class="lbl">ACTIVITY</text>
+<text x="${x0}" y="44" class="lbl">CONTRIBUTIONS TO DATE · RUNNING TOTAL</text>
+<line x1="296" y1="36" x2="296" y2="290" stroke="${C.line}"/>
+${stats}
+${grid.join("")}
+<line x1="${x0}" y1="${yBot}" x2="${x1}" y2="${yBot}" stroke="${C.dim}"/>
+${ticks}
+<path d="${area}" fill="${C.acc}" fill-opacity=".07" class="ar"/>
+<path d="${line}" fill="none" stroke="${C.acc}" stroke-width="2" stroke-linejoin="round" pathLength="1000" class="ln"/>
+${marks}
+<circle cx="${ex}" cy="${ey}" r="4.5" class="acc"/><circle cx="${ex}" cy="${ey}" r="4.5" fill="none" stroke="${C.acc}" class="pulse"/>
+<text x="${ex - 10}" y="${ey - 12}" class="se" font-size="20" fill="${C.ink}" text-anchor="end">${total}</text>`;
+  return card(W, H, `${total} contributions, ${repos} public repositories, ${PROFILE.productsLive} products live`, body, `
+.ln{stroke-dasharray:1000;animation:draw 2.4s cubic-bezier(.5,0,.2,1) .2s both}@keyframes draw{from{stroke-dashoffset:1000}}
+.ar{animation:fade 1s ease-out 1.6s both}.mk{animation:fade .5s ease-out both}@keyframes fade{from{opacity:0}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{from{transform:scale(1);opacity:.9}to{transform:scale(3.2);opacity:0}}`);
 }
 
-// ---------- galaxy ----------
+// ---------- section strip ----------
 
-function galaxy(list, st) {
-  const cx = W / 2, cy = 202, R = 132;
-  const max = Math.max(1, ...list.map((d) => d.c));
-  const nz = list.filter((d) => d.c > 0).map((d) => d.c).sort((a, b) => a - b);
-  const q = (p) => nz[Math.min(nz.length - 1, Math.floor(p * nz.length))] ?? 1;
-  const cuts = [q(0.25), q(0.5), q(0.75)];
-  const level = (c) => (c <= 0 ? 0 : c <= cuts[0] ? 1 : c <= cuts[1] ? 2 : c <= cuts[2] ? 3 : 4);
-  const COL = ["#4a3f78", "#a8458a", "#e0559a", "#ff8fc8", "#ffc98a"];
-  const k = R / Math.sqrt(Math.max(1, list.length - 1));
-  const GOLDEN = Math.PI * (3 - Math.sqrt(5));
-
-  const rand = rng(7);
-  const dust = Array.from({ length: 70 }, () => {
-    const x = r1(rand() * W), y = r1(rand() * H), r = r1(0.4 + rand() * 0.8);
-    return `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" fill-opacity="${r1(0.15 + rand() * 0.35)}"/>`;
-  }).join("");
-
-  const glows = [], stars = [];
-  list.forEach(({ key, c }, i) => {
-    const r = k * Math.sqrt(i), a = i * GOLDEN;
-    const x = r1(cx + Math.cos(a) * r), y = r1(cy + Math.sin(a) * r);
-    const lv = level(c);
-    const delay = r1(0.2 + (2.8 * i) / list.length);
-    if (c === 0) {
-      stars.push(`<circle cx="${x}" cy="${y}" r=".9" fill="${COL[0]}" class="p" style="animation-delay:${delay}s"/>`);
-      return;
-    }
-    const size = r1(1.5 + 4.2 * Math.sqrt(c / max));
-    if (lv >= 3) glows.push(`<circle cx="${x}" cy="${y}" r="${r1(size * 3.2)}" fill="url(#glow)" class="p" style="animation-delay:${delay}s"/>`);
-    stars.push(
-      `<circle cx="${x}" cy="${y}" r="${size}" fill="${COL[lv]}" class="p s" style="animation-delay:${delay}s,${r1(delay + 0.6 + (i % 5) * 0.4)}s;animation-duration:.6s,${2.6 + (i % 4) * 0.7}s"><title>${c} on ${key}</title></circle>`,
-    );
-  });
-
-  const last = list.length - 1, lr = k * Math.sqrt(last), la = last * GOLDEN;
-  const tx = r1(cx + Math.cos(la) * lr), ty = r1(cy + Math.sin(la) * lr);
-  const today = `<circle cx="${tx}" cy="${ty}" r="4" fill="none" stroke="#fff" stroke-width="1.2">
-<animate attributeName="r" values="3;9;3" dur="2.4s" repeatCount="indefinite"/>
-<animate attributeName="stroke-opacity" values=".9;0;.9" dur="2.4s" repeatCount="indefinite"/></circle>`;
-
-  const legend = [0.9, 1.8, 2.8, 4, 5.4].map((r, i) => `<circle cx="${W - 122 + i * 16}" cy="34" r="${r}" fill="${COL[i]}"/>`).join("");
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="t">
-<title id="t">Contribution galaxy: ${st.total} contributions over ${list.length} days, one star per day</title>
-${FRAME("g")}
-<style>${BASE_CSS}
-.p{animation:pop .6s cubic-bezier(.2,.9,.3,1.4) both}
-.s{animation-name:pop,tw;animation-iteration-count:1,infinite;animation-timing-function:cubic-bezier(.2,.9,.3,1.4),ease-in-out}
-@keyframes pop{from{opacity:0;transform:scale(0)}}
-@keyframes tw{50%{opacity:.45}}
-.p{transform-box:fill-box;transform-origin:center}
-.spin{transform-box:view-box;transform-origin:${cx}px ${cy}px;animation:spin 240s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.p,.s,.spin{animation:none}}
-</style>
-${dust}
-<text x="24" y="38" class="h">Contribution galaxy</text>
-<text x="24" y="57" class="sub">1 star = 1 day · centre is day one, edge is today</text>
-<g class="spin">${glows.join("")}${stars.join("")}
-<circle cx="${cx}" cy="${cy}" r="3.2" fill="#fff"/><circle cx="${cx}" cy="${cy}" r="10" fill="url(#glow)"/>
-${today}</g>
-${statRow([[st.total.toLocaleString("en-US"), "contributions"], [String(st.active), "active days"], [list.length.toLocaleString("en-US"), "days on GitHub"]], 352)}
-<text x="${W - 134}" y="38" class="ft" text-anchor="end">less</text>${legend}<text x="${W - 24}" y="38" class="ft" text-anchor="end">more</text>
-</svg>
-`;
+function strip(n, title, caption) {
+  const W = 1000, H = 72;
+  const body = `
+<text x="40" y="45" class="mo acc" font-size="15">${String(n).padStart(2, "0")}</text>
+<text x="78" y="46" class="se" font-size="28" fill="${C.ink}">${esc(title)}</text>
+<line x1="${r1(96 + title.length * 14)}" y1="38" x2="${r1(944 - caption.length * 8.6)}" y2="38" stroke="${C.line}"/>
+<text x="960" y="43" class="lbl" text-anchor="end">${esc(caption.toUpperCase())}</text>`;
+  return card(W, H, `${n}. ${title}`, body);
 }
 
-// ---------- coding rhythm ----------
+// ---------- experience changelog ----------
 
-function rhythm(list, st) {
-  const CW = 450, CH = 195;
-  const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-  const byDay = Array(7).fill(0), byMonth = new Map(), byYear = new Map();
-  for (const { key, c } of list) {
-    byDay[(new Date(key + "T00:00:00Z").getUTCDay() + 6) % 7] += c;
-    byMonth.set(key.slice(0, 7), (byMonth.get(key.slice(0, 7)) ?? 0) + c);
-    byYear.set(key.slice(0, 4), (byYear.get(key.slice(0, 4)) ?? 0) + c);
-  }
-  const topDay = byDay.indexOf(Math.max(...byDay));
-  const [bm, bmc] = [...byMonth.entries()].sort((a, b) => b[1] - a[1])[0];
-  const [by, byc] = [...byYear.entries()].sort((a, b) => b[1] - a[1])[0];
-
-  const x0 = 26, bw = 22, gap = 8, base = 158, hMax = 92, maxD = Math.max(1, ...byDay);
-  const bars = byDay.map((v, i) => {
-    const h = Math.max(3, (hMax * v) / maxD), x = x0 + i * (bw + gap);
-    const fill = i === topDay ? "url(#ac)" : "#3a2f5c";
-    return `<rect x="${x}" y="${r1(base - h)}" width="${bw}" height="${r1(h)}" rx="4" fill="${fill}" class="b" style="animation-delay:${0.15 + i * 0.08}s"><title>${v} on ${DAYS[i]}s</title></rect>` +
-      `<text x="${x + bw / 2}" y="${base + 18}" class="dl${i === topDay ? " on" : ""}" text-anchor="middle">${DAYS[i][0]}</text>`;
+function changelog() {
+  const W = 1000, rowH = 58, top = 34, H = top + PROFILE.log.length * rowH + 14;
+  const rows = PROFILE.log.map((e, i) => {
+    const y = top + i * rowH + 22;
+    const dot = e.now
+      ? `<circle cx="196" cy="${y - 5}" r="6" class="acc"/><circle cx="196" cy="${y - 5}" r="6" fill="none" stroke="${C.acc}" class="pulse"/>`
+      : `<circle cx="196" cy="${y - 5}" r="5" fill="${C.bg}" stroke="${C.mute}" stroke-width="1.5"/>`;
+    return `<g class="row" style="animation-delay:${0.15 + i * 0.12}s">
+<text x="40" y="${y}" class="mo" font-size="14" fill="${e.now ? C.acc : C.mute}">${esc(e.when)}</text>
+${dot}
+<text x="226" y="${y}" class="se" font-size="21" fill="${C.ink}">${esc(e.what)}</text>
+<text x="226" y="${y + 21}" class="mo" font-size="13" fill="${C.mute}">${esc(e.where)}</text></g>`;
   }).join("");
+  const body = `<line x1="196" y1="${top + 17}" x2="196" y2="${top + (PROFILE.log.length - 1) * rowH + 17}" stroke="${C.line}" stroke-width="2"/>${rows}`;
+  return card(W, H, PROFILE.log.map((e) => `${e.when}: ${e.what}, ${e.where}`).join(". "), body, `
+.row{animation:in .6s ease-out both}@keyframes in{from{opacity:0;transform:translateX(-10px)}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{from{transform:scale(1);opacity:.9}to{transform:scale(2.8);opacity:0}}`);
+}
 
-  const fx = 262;
-  const fact = (y, v, l, d) => `<g class="f" style="animation-delay:${d}s"><text x="${fx}" y="${y}" class="fv">${v}</text><text x="${fx}" y="${y + 16}" class="fl">${l}</text></g>`;
+// ---------- stack sheet ----------
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${CW}" height="${CH}" viewBox="0 0 ${CW} ${CH}" role="img" aria-labelledby="t">
-<title id="t">Coding rhythm: most productive on ${DAYS[topDay]}s, busiest month ${monthName(bm)} with ${bmc} contributions</title>
-<defs><linearGradient id="ac" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff79c6"/><stop offset="1" stop-color="#f6a56b"/></linearGradient></defs>
-<style>
-text{font-family:'Segoe UI',Ubuntu,'Helvetica Neue',Arial,sans-serif}
-.h{font-size:18px;font-weight:600;fill:#ff79c6}
-.dl{font-size:11px;fill:#8b949e}.dl.on{fill:#f6a56b;font-weight:700}
-.fv{font-size:16px;font-weight:700;fill:#fff}.fl{font-size:11px;fill:#8b949e}
-.b{transform-box:fill-box;transform-origin:bottom;animation:grow .8s cubic-bezier(.2,.9,.3,1.2) both}
-@keyframes grow{from{transform:scaleY(0)}}
-.f{animation:in .6s ease-out both}@keyframes in{from{opacity:0;transform:translateX(8px)}}
-@media (prefers-reduced-motion:reduce){.b,.f{animation:none}}
-</style>
-<rect x=".5" y=".5" width="${CW - 1}" height="${CH - 1}" rx="12" fill="#0d1117" stroke="#30363d"/>
-<text x="25" y="38" class="h">Coding rhythm</text>
-${bars}
-<line x1="${fx - 18}" y1="56" x2="${fx - 18}" y2="172" stroke="#30363d"/>
-${fact(72, DAYS[topDay] + "s", "most productive day", 0.5)}
-${fact(116, `${monthName(bm)} · ${bmc}`, "busiest month", 0.65)}
-${fact(160, `${by} · ${byc}`, "best year so far", 0.8)}
-</svg>
-`;
+function stackSheet() {
+  const W = 1000, colW = 230, H = 324;
+  const cols = PROFILE.stack.map(([head, items], c) => {
+    const x = 40 + c * colW;
+    const list = items.map((it, i) =>
+      `<rect x="${x}" y="${96 + i * 30}" width="7" height="7" class="acc"/><text x="${x + 18}" y="${104 + i * 30}" class="mo" font-size="15" fill="${C.ink}">${esc(it)}</text>`).join("");
+    return `<text x="${x}" y="52" class="lbl">${String(c + 1).padStart(2, "0")} / ${head.toUpperCase()}</text>
+<line x1="${x}" y1="68" x2="${x + colW - 30}" y2="68" stroke="${C.line}"/>${list}`;
+  }).join("");
+  const body = `${cols}<text x="40" y="${H - 34}" class="se" font-size="16" font-style="italic" fill="${C.mute}">${esc(PROFILE.also)}</text>`;
+  return card(W, H, PROFILE.stack.map(([h, it]) => `${h}: ${it.join(", ")}`).join(". "), body);
+}
+
+// ---------- footer ----------
+
+function footer(today) {
+  const W = 1000, H = 64;
+  const body = `<text x="40" y="38" class="lbl">${esc(PROFILE.name.toUpperCase())} — END OF SHEET</text>
+<text x="960" y="38" class="lbl" text-anchor="end">LAST UPDATED ${today} · BUILT BY A SCRIPT IN THIS REPO</text>`;
+  return card(W, H, `Last updated ${today}`, body);
 }
 
 // ---------- main ----------
 
-const now = process.env.TODAY ? new Date(process.env.TODAY) : new Date();
+const today = ymd(process.env.TODAY ? new Date(process.env.TODAY) : new Date());
 const data = process.env.DATA ? JSON.parse(readFileSync(process.env.DATA, "utf8")) : await fetchData();
-const list = timeline(data, ymd(now));
-const st = summary(list);
+const list = timeline(data, today);
 mkdirSync(OUT_DIR, { recursive: true });
-writeFileSync(`${OUT_DIR}/galaxy.svg`, galaxy(list, st));
-writeFileSync(`${OUT_DIR}/rhythm.svg`, rhythm(list, st));
-console.log(`${st.total} contributions over ${list.length} days -> ${OUT_DIR}/galaxy.svg, rhythm.svg`);
+const files = {
+  "header.svg": header(today),
+  "activity.svg": activity(list, data.repos, today),
+  "experience.svg": changelog(),
+  "stack.svg": stackSheet(),
+  "footer.svg": footer(today),
+};
+PROFILE.sections.forEach(([file, title, caption], i) => { files[`${file}.svg`] = strip(i + 1, title, caption); });
+for (const [name, svg] of Object.entries(files)) writeFileSync(`${OUT_DIR}/${name}`, svg);
+console.log(`Wrote ${Object.keys(files).join(", ")} to ${OUT_DIR}/`);
