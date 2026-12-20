@@ -189,8 +189,12 @@ Building business software with **React 19, TypeScript, Node.js, Express 5 and P
 ## 📊 GitHub stats
 
 <p align="center">
-  <img height="180" src="https://streak-stats.demolab.com/?user=ompatil-711&background=0D1117&border=30363D&ring=FF79C6&fire=FFB86C&currStreakNum=FFFFFF&sideNums=FF79C6&currStreakLabel=FFB86C&sideLabels=C9D1D9&dates=8B949E&stroke=30363D&border_radius=12" alt="Contribution streak" />
+  <img height="180" src="https://raw.githubusercontent.com/ompatil-711/ompatil-711/main/metrics/rhythm.svg" alt="Coding rhythm: contributions by weekday, busiest month and best year" />
   <img height="180" src="https://github-readme-stats.vercel.app/api/top-langs/?username=ompatil-711&layout=compact&langs_count=6&hide=jupyter%20notebook,dockerfile&card_width=320&bg_color=0d1117&title_color=ff79c6&text_color=c9d1d9&border_color=30363d&border_radius=12" alt="Most used languages" />
+</p>
+
+<p align="center">
+  <img width="560" src="https://raw.githubusercontent.com/ompatil-711/ompatil-711/main/metrics/galaxy.svg" alt="Contribution galaxy: one star for every day since joining GitHub, brighter for busier days" />
 </p>
 
 <table>
