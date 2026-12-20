@@ -87,12 +87,13 @@ transaction-backed database workflows; bulk Excel imports with ExcelJS and PDF i
 
 <br />
 
-<img src="assets/s-contact.svg" width="100%" alt="05 Contact" />
+<img src="assets/contact.svg" width="100%" alt="05 Contact. Let's build something that holds up. Open to new roles, Nagpur, India, onsite or remote." />
 
 <p align="center">
-  Have a role, a project or an interesting problem? Write to me.<br /><br />
-  <a href="mailto:ompatilll.001@gmail.com"><b>ompatilll.001@gmail.com</b></a><br />
-  <sub><a href="https://ompatil.site">ompatil.site</a> &nbsp;/&nbsp; <a href="https://www.linkedin.com/in/om-patil-57820a248/">LinkedIn</a> &nbsp;/&nbsp; <a href="https://leetcode.com/u/ompatilll/">LeetCode</a></sub>
+  <a href="mailto:ompatilll.001@gmail.com"><b>ompatilll.001@gmail.com</b></a> &nbsp;/&nbsp;
+  <a href="https://ompatil.site">ompatil.site</a> &nbsp;/&nbsp;
+  <a href="https://www.linkedin.com/in/om-patil-57820a248/">LinkedIn</a> &nbsp;/&nbsp;
+  <a href="https://leetcode.com/u/ompatilll/">LeetCode</a>
 </p>
 
 <img src="assets/footer.svg" width="100%" alt="" />
