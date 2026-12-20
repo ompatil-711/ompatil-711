@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "30 0 * * *"
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/scripts/profile.mjs"
 
 permissions:
   contents: write
@@ -19,17 +22,17 @@ jobs:
         with:
           node-version: 20
 
-      - name: Draw galaxy and rhythm
-        run: node .github/scripts/profile-visuals.mjs
+      - name: Draw profile pictures
+        run: node .github/scripts/profile.mjs
         env:
           GH_TOKEN: ${{ secrets.MERTRICS_TOKEN }}
           GH_LOGIN: ompatil-711
-          OUT_DIR: metrics
+          OUT_DIR: assets
 
-      - name: Save images
+      - name: Save pictures
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add metrics/galaxy.svg metrics/rhythm.svg
-          git diff --cached --quiet || git commit -m "Update profile visuals"
+          git add assets
+          git diff --cached --quiet || git commit -m "Update profile pictures"
           git push
