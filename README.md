@@ -212,11 +212,7 @@ Building business software with **React 19, TypeScript, Node.js, Express 5 and P
 </tr>
 </table>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ompatil-711/ompatil-711/output/github-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ompatil-711/ompatil-711/output/github-snake.svg" />
-  <img alt="A snake eating my contribution graph" src="https://raw.githubusercontent.com/ompatil-711/ompatil-711/output/github-snake-dark.svg" />
-</picture>
+
 
 ## 🎓 Education & more
 
