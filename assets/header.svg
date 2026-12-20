@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="360" viewBox="0 0 1000 360" role="img" aria-labelledby="t">
+<title id="t">Om Patil, Full-stack software developer. Junior Software Developer at JoinWith, Nagpur, India.</title>
+<style>.se{font-family:Georgia,'Iowan Old Style','Times New Roman',serif}.mo{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}
+.lbl{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:13px;letter-spacing:.08em;fill:#8b8f98}
+.acc{fill:#d7ff3e}
+
+.rule{stroke-dasharray:920;animation:draw 1.6s cubic-bezier(.6,0,.2,1) both}
+@keyframes draw{from{stroke-dashoffset:920}}
+.dot{animation:blink 2s ease-in-out infinite}@keyframes blink{50%{opacity:.2}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x=".5" y=".5" width="999" height="359" rx="10" fill="#0e0f11" stroke="#25272c"/>
+<path d="M14 23V14H23" stroke="#5d616a" fill="none"/><path d="M986 23V14H977" stroke="#5d616a" fill="none"/><path d="M14 337V346H23" stroke="#5d616a" fill="none"/><path d="M986 337V346H977" stroke="#5d616a" fill="none"/>
+
+<text x="40" y="52" class="lbl">OM PATIL — PROFILE</text>
+<text x="960" y="52" class="lbl" text-anchor="end">NAGPUR, INDIA · 21.15°N 79.09°E · REV. 2026.12</text>
+<line x1="40" y1="68" x2="960" y2="68" stroke="#25272c"/>
+<line x1="40" y1="68" x2="960" y2="68" stroke="#d7ff3e" stroke-width="2" class="rule"/>
+<text x="36" y="176" class="se" font-size="92" fill="#ece7df" letter-spacing="-2">Om Patil</text>
+<text x="40" y="218" class="se" font-size="26" font-style="italic" fill="#8b8f98">Full-stack software developer.</text>
+<circle cx="46" cy="255" r="5" class="acc dot"/>
+<text x="60" y="260" class="mo" font-size="15" fill="#ece7df">Now: Junior Software Developer at JoinWith</text>
+<text x="606" y="132" class="lbl">FOCUS</text><text x="700" y="132" class="mo" font-size="14" fill="#ece7df">Node.js · PostgreSQL · queues</text><line x1="606" y1="145" x2="960" y2="145" stroke="#25272c"/><text x="606" y="166" class="lbl">FRONT</text><text x="700" y="166" class="mo" font-size="14" fill="#ece7df">React · TypeScript · Next.js</text><line x1="606" y1="179" x2="960" y2="179" stroke="#25272c"/><text x="606" y="200" class="lbl">DEGREE</text><text x="700" y="200" class="mo" font-size="14" fill="#ece7df">B.Tech CSE, VIT · 2026</text><line x1="606" y1="213" x2="960" y2="213" stroke="#25272c"/><text x="606" y="234" class="lbl">OPEN TO</text><text x="700" y="234" class="mo" font-size="14" fill="#ece7df">Backend &amp; full-stack roles</text>
+<line x1="40" y1="288" x2="960" y2="288" stroke="#25272c"/>
+<text x="40" y="318" class="lbl"><tspan class="acc">01</tspan>  WORK</text><text x="149.6" y="318" class="lbl"><tspan class="acc">02</tspan>  EXPERIENCE</text><text x="314.4" y="318" class="lbl"><tspan class="acc">03</tspan>  STACK</text><text x="433.2" y="318" class="lbl"><tspan class="acc">04</tspan>  ACTIVITY</text><text x="579.5999999999999" y="318" class="lbl"><tspan class="acc">05</tspan>  CONTACT</text>
+</svg>

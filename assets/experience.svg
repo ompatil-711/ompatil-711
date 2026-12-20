@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="396" viewBox="0 0 1000 396" role="img" aria-labelledby="t">
+<title id="t">2026.06 — now: Junior Software Developer, JoinWith · Nagpur, onsite. 2026.03 — 06: Full Stack Developer Intern, JoinWith · remote. 2026: B.Tech, Computer Science and Engineering, VIT · CGPA 8.47. 2025.12: Social volunteer, Organic farming awareness across five villages, Jalna. 2024 — 25: Logistics and vendors, Marathi Club, VIT · 500+ attendee festival, 15% budget surplus. cert.: Full Stack Web Development (MERN), SmartBridge</title>
+<style>.se{font-family:Georgia,'Iowan Old Style','Times New Roman',serif}.mo{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}
+.lbl{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:13px;letter-spacing:.08em;fill:#8b8f98}
+.acc{fill:#d7ff3e}
+
+.row{animation:in .6s ease-out both}@keyframes in{from{opacity:0;transform:translateX(-10px)}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{from{transform:scale(1);opacity:.9}to{transform:scale(2.8);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x=".5" y=".5" width="999" height="395" rx="10" fill="#0e0f11" stroke="#25272c"/>
+<path d="M14 23V14H23" stroke="#5d616a" fill="none"/><path d="M986 23V14H977" stroke="#5d616a" fill="none"/><path d="M14 373V382H23" stroke="#5d616a" fill="none"/><path d="M986 373V382H977" stroke="#5d616a" fill="none"/>
+<line x1="196" y1="51" x2="196" y2="341" stroke="#25272c" stroke-width="2"/><g class="row" style="animation-delay:0.15s">
+<text x="40" y="56" class="mo" font-size="14" fill="#d7ff3e">2026.06 — now</text>
+<circle cx="196" cy="51" r="6" class="acc"/><circle cx="196" cy="51" r="6" fill="none" stroke="#d7ff3e" class="pulse"/>
+<text x="226" y="56" class="se" font-size="21" fill="#ece7df">Junior Software Developer</text>
+<text x="226" y="77" class="mo" font-size="13" fill="#8b8f98">JoinWith · Nagpur, onsite</text></g><g class="row" style="animation-delay:0.27s">
+<text x="40" y="114" class="mo" font-size="14" fill="#8b8f98">2026.03 — 06</text>
+<circle cx="196" cy="109" r="5" fill="#0e0f11" stroke="#8b8f98" stroke-width="1.5"/>
+<text x="226" y="114" class="se" font-size="21" fill="#ece7df">Full Stack Developer Intern</text>
+<text x="226" y="135" class="mo" font-size="13" fill="#8b8f98">JoinWith · remote</text></g><g class="row" style="animation-delay:0.39s">
+<text x="40" y="172" class="mo" font-size="14" fill="#8b8f98">2026</text>
+<circle cx="196" cy="167" r="5" fill="#0e0f11" stroke="#8b8f98" stroke-width="1.5"/>
+<text x="226" y="172" class="se" font-size="21" fill="#ece7df">B.Tech, Computer Science and Engineering</text>
+<text x="226" y="193" class="mo" font-size="13" fill="#8b8f98">VIT · CGPA 8.47</text></g><g class="row" style="animation-delay:0.51s">
+<text x="40" y="230" class="mo" font-size="14" fill="#8b8f98">2025.12</text>
+<circle cx="196" cy="225" r="5" fill="#0e0f11" stroke="#8b8f98" stroke-width="1.5"/>
+<text x="226" y="230" class="se" font-size="21" fill="#ece7df">Social volunteer</text>
+<text x="226" y="251" class="mo" font-size="13" fill="#8b8f98">Organic farming awareness across five villages, Jalna</text></g><g class="row" style="animation-delay:0.63s">
+<text x="40" y="288" class="mo" font-size="14" fill="#8b8f98">2024 — 25</text>
+<circle cx="196" cy="283" r="5" fill="#0e0f11" stroke="#8b8f98" stroke-width="1.5"/>
+<text x="226" y="288" class="se" font-size="21" fill="#ece7df">Logistics and vendors, Marathi Club</text>
+<text x="226" y="309" class="mo" font-size="13" fill="#8b8f98">VIT · 500+ attendee festival, 15% budget surplus</text></g><g class="row" style="animation-delay:0.75s">
+<text x="40" y="346" class="mo" font-size="14" fill="#8b8f98">cert.</text>
+<circle cx="196" cy="341" r="5" fill="#0e0f11" stroke="#8b8f98" stroke-width="1.5"/>
+<text x="226" y="346" class="se" font-size="21" fill="#ece7df">Full Stack Web Development (MERN)</text>
+<text x="226" y="367" class="mo" font-size="13" fill="#8b8f98">SmartBridge</text></g>
+</svg>

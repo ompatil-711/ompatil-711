@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="72" viewBox="0 0 1000 72" role="img" aria-labelledby="t">
+<title id="t">2. Experience</title>
+<style>.se{font-family:Georgia,'Iowan Old Style','Times New Roman',serif}.mo{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}
+.lbl{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:13px;letter-spacing:.08em;fill:#8b8f98}
+.acc{fill:#d7ff3e}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x=".5" y=".5" width="999" height="71" rx="10" fill="#0e0f11" stroke="#25272c"/>
+<path d="M14 23V14H23" stroke="#5d616a" fill="none"/><path d="M986 23V14H977" stroke="#5d616a" fill="none"/><path d="M14 49V58H23" stroke="#5d616a" fill="none"/><path d="M986 49V58H977" stroke="#5d616a" fill="none"/>
+
+<text x="40" y="45" class="mo acc" font-size="15">02</text>
+<text x="78" y="46" class="se" font-size="28" fill="#ece7df">Experience</text>
+<line x1="236" y1="38" x2="746.2" y2="38" stroke="#25272c"/>
+<text x="960" y="43" class="lbl" text-anchor="end">CHANGELOG, NEWEST FIRST</text>
+</svg>
