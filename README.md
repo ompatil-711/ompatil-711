@@ -7,7 +7,6 @@
   <a href="mailto:ompatilll.001@gmail.com">ompatilll.001@gmail.com</a>
 </p>
 
-
 I build the whole path: the screen, the API, the database and the parts in between.
 Most days that means **React and TypeScript** on the front, **Node.js and PostgreSQL** behind it.
 
