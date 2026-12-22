@@ -65,7 +65,7 @@ crop and fertilizer predictions, multilingual pages and validated forms.
 
 <img src="assets/s-experience.svg" width="100%" alt="02 Experience" />
 
-<img src="assets/experience.svg" width="100%" alt="Experience and education, newest first: Junior Software Developer at JoinWith since June 2026; Full Stack Developer Intern at JoinWith, March to June 2026; B.Tech CSE at VIT, 2026; social volunteer, December 2025; Marathi Club logistics, 2024 to 2025; SmartBridge MERN certification." />
+<img src="assets/experience.svg" width="100%" alt="Experience, newest first: Junior Software Developer at JoinWith, Nagpur, since June 2026; Full Stack Developer Intern at JoinWith, remote, March to June 2026." />
 
 **At JoinWith** I build business software with React 19, TypeScript, Node.js, Express 5 and PostgreSQL:
 business interfaces wired to REST APIs; authentication, role-based access and rate limiting;
@@ -75,7 +75,7 @@ transaction-backed database workflows; bulk Excel imports with ExcelJS and PDF i
 
 <img src="assets/s-stack.svg" width="100%" alt="03 Stack" />
 
-<img src="assets/stack.svg" width="100%" alt="Frontend: React, Next.js, TypeScript, JavaScript, Tailwind CSS, HTML and CSS. Backend: Node.js, Express, Socket.IO, RabbitMQ, BullMQ, REST APIs. Data: PostgreSQL, Redis, TypeORM, MongoDB, MySQL, SQL. Tooling: Git, Docker, GitHub Actions, Vitest, Postman, Vercel and Render." />
+<img src="assets/stack.svg" width="100%" alt="Languages: TypeScript, JavaScript, SQL, and C++ for data structures and algorithms. Frontend: React, Next.js, Tailwind CSS, HTML and CSS. Backend: Node.js, Express, RabbitMQ, BullMQ, Socket.IO, REST APIs. Data: PostgreSQL, Redis, TypeORM, MongoDB, MySQL. Tooling: Docker, GitHub Actions, Vitest, Git, Postman, Vercel and Render." />
 
 <br />
 
