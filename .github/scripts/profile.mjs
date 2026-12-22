@@ -37,18 +37,15 @@ const PROFILE = {
   log: [
     { when: "2026.06 — now", what: "Junior Software Developer", where: "JoinWith · Nagpur, onsite", now: true },
     { when: "2026.03 — 06", what: "Full Stack Developer Intern", where: "JoinWith · remote" },
-    { when: "2026", what: "B.Tech, Computer Science and Engineering", where: "VIT · CGPA 8.47" },
-    { when: "2025.12", what: "Social volunteer", where: "Organic farming awareness across five villages, Jalna" },
-    { when: "2024 — 25", what: "Logistics and vendors, Marathi Club", where: "VIT · 500+ attendee festival, 15% budget surplus" },
-    { when: "cert.", what: "Full Stack Web Development (MERN)", where: "SmartBridge" },
   ],
+  // One row per layer: [layer, main tools, also use]. Keep main to four or fewer so it fits its column.
   stack: [
-    ["Frontend", ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML · CSS"]],
-    ["Backend", ["Node.js", "Express", "Socket.IO", "RabbitMQ", "BullMQ", "REST APIs"]],
-    ["Data", ["PostgreSQL", "Redis", "TypeORM", "MongoDB", "MySQL", "SQL"]],
-    ["Tooling", ["Git", "Docker", "GitHub Actions", "Vitest", "Postman", "Vercel · Render"]],
+    ["Languages", ["TypeScript", "JavaScript", "SQL"], ["C++ (data structures, algorithms)"]],
+    ["Frontend", ["React", "Next.js", "Tailwind CSS"], ["HTML", "CSS"]],
+    ["Backend", ["Node.js", "Express", "RabbitMQ", "BullMQ"], ["Socket.IO", "REST APIs"]],
+    ["Data", ["PostgreSQL", "Redis", "TypeORM"], ["MongoDB", "MySQL"]],
+    ["Tooling", ["Docker", "GitHub Actions", "Vitest"], ["Git", "Postman", "Vercel", "Render"]],
   ],
-  also: "Also: C++ for data structures and algorithms",
 };
 
 // ---------- style ----------
@@ -264,16 +261,22 @@ ${dot}
 // ---------- stack sheet ----------
 
 function stackSheet() {
-  const W = 1000, colW = 230, H = 324;
-  const cols = PROFILE.stack.map(([head, items], c) => {
-    const x = 40 + c * colW;
-    const list = items.map((it, i) =>
-      `<rect x="${x}" y="${96 + i * 30}" width="7" height="7" class="acc"/><text x="${x + 18}" y="${104 + i * 30}" class="mo" font-size="15" fill="${C.ink}">${esc(it)}</text>`).join("");
-    return `<text x="${x}" y="52" class="lbl">${String(c + 1).padStart(2, "0")} / ${head.toUpperCase()}</text>
-<line x1="${x}" y1="68" x2="${x + colW - 30}" y2="68" stroke="${C.line}"/>${list}`;
-  }).join("");
-  const body = `${cols}<text x="40" y="${H - 34}" class="se" font-size="16" font-style="italic" fill="${C.mute}">${esc(PROFILE.also)}</text>`;
-  return card(W, H, PROFILE.stack.map(([h, it]) => `${h}: ${it.join(", ")}`).join(". "), body);
+  const W = 1000, top = 68, rowH = 56, H = top + PROFILE.stack.length * rowH + 18;
+  const X = { layer: 40, main: 226, also: 640 }; // main lines up with the experience entries above
+  const join = (items) => items.map(esc).join(`<tspan fill="${C.dim}"> · </tspan>`);
+  const rows = PROFILE.stack.map(([layer, main, also], i) => {
+    const y = top + i * rowH + 34;
+    return (i ? `<line x1="40" y1="${top + i * rowH}" x2="960" y2="${top + i * rowH}" stroke="${C.line}"/>` : "") +
+      `<text x="${X.layer}" y="${y}" class="se" font-size="21" fill="${C.ink}">${esc(layer)}</text>` +
+      `<text x="${X.main}" y="${y}" class="mo" font-size="16" fill="${C.ink}">${join(main)}</text>` +
+      `<text x="${X.also}" y="${y}" class="mo" font-size="14" fill="${C.mute}">${join(also)}</text>`;
+  }).join("\n");
+  const body = `<text x="${X.layer}" y="48" class="lbl">LAYER</text>
+<text x="${X.main}" y="48" class="lbl" style="fill:${C.acc}">MAIN TOOLS</text>
+<text x="${X.also}" y="48" class="lbl">ALSO USE</text>
+<line x1="40" y1="${top}" x2="960" y2="${top}" stroke="${C.dim}"/>
+${rows}`;
+  return card(W, H, PROFILE.stack.map(([l, m, a]) => `${l}: ${m.join(", ")}; also ${a.join(", ")}`).join(". "), body);
 }
 
 // ---------- building site: the last 12 months as a building under construction ----------
