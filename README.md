@@ -43,7 +43,7 @@ sign-in with JWT, and a RabbitMQ worker that retries and dead-letters failed mai
 
 <sub><code>next.js</code> <code>socket.io</code> <code>rabbitmq</code></sub>
 
-[Live app ↗](https://zenchat.online) &nbsp; [Source](https://github.com/ompatil-711/ZenChat)
+[Live app ↗](https://zen-chat-lake.vercel.app/) &nbsp; [Source](https://github.com/ompatil-711/ZenChat)
 
 </td>
 <td width="33%" valign="top">
@@ -56,7 +56,7 @@ crop and fertilizer predictions, multilingual pages and validated forms.
 
 <sub><code>javascript</code> <code>css</code> <code>rest apis</code></sub>
 
-[Live app ↗](https://ompatil-711.github.io/Agro-Aid-Portfolio/) &nbsp; [Source](https://github.com/ompatil-711/Agro-Aid-Portfolio)
+[Live app ↗](https://agro-aid-portfolio.vercel.app/) &nbsp; [Source](https://github.com/ompatil-711/Agro-Aid-Portfolio)
 
 </td>
 </tr>
