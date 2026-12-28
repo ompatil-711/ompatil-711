@@ -16,7 +16,7 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 const PROFILE = {
   name: "Om Patil",
   role: "Full-stack software developer.",
-  now: "Junior Full Stack Developer at JoinWith",,
+  now: "Junior Full Stack Developer at JoinWith",
   place: "Nagpur, India",
   coords: "21.15°N 79.09°E",
   spec: [
