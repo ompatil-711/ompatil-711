@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="164" viewBox="0 0 1000 164" role="img" aria-labelledby="t">
-<title id="t">2026.06 — now: Junior Software Developer, JoinWith · Nagpur, onsite. 2026.03 — 06: Full Stack Developer Intern, JoinWith · remote</title>
+<title id="t">2026.06 — now: Junior Full Stack Developer, JoinWith · Nagpur, onsite. 2026.03 — 06: Full Stack Developer Intern, JoinWith · remote</title>
 <style>.se{font-family:Georgia,'Iowan Old Style','Times New Roman',serif}.mo{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}
 .lbl{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:13px;letter-spacing:.08em;fill:#8b8f98}
 .acc{fill:#d7ff3e}
@@ -14,7 +14,7 @@
 <line x1="196" y1="51" x2="196" y2="109" stroke="#25272c" stroke-width="2"/><g class="row" style="animation-delay:0.15s">
 <text x="40" y="56" class="mo" font-size="14" fill="#d7ff3e">2026.06 — now</text>
 <circle cx="196" cy="51" r="6" class="acc"/><circle cx="196" cy="51" r="6" fill="none" stroke="#d7ff3e" class="pulse"/>
-<text x="226" y="56" class="se" font-size="21" fill="#ece7df">Junior Software Developer</text>
+<text x="226" y="56" class="se" font-size="21" fill="#ece7df">Junior Full Stack Developer</text>
 <text x="226" y="77" class="mo" font-size="13" fill="#8b8f98">JoinWith · Nagpur, onsite</text></g><g class="row" style="animation-delay:0.27s">
 <text x="40" y="114" class="mo" font-size="14" fill="#8b8f98">2026.03 — 06</text>
 <circle cx="196" cy="109" r="5" fill="#0e0f11" stroke="#8b8f98" stroke-width="1.5"/>
