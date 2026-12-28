@@ -200,7 +200,7 @@ function activity(list, repos, today) {
     const i = cum.findIndex(({ v }) => v >= m);
     const x = r1(X(i)), y = r1(Y(cum[i].v));
     return `<g class="mk" style="animation-delay:${1.2 + j * 0.25}s"><circle cx="${x}" cy="${y}" r="3.5" fill="${C.bg}" stroke="${C.acc}" stroke-width="1.5"/>` +
-      `<text x="${x - 8}" y="${y - 10}" class="mo" font-size="12" fill="${C.ink}" text-anchor="end">${m}th</text></g>`;
+      `<text x="${x - 8}" y="${x1 - x < 100 && y - yTop < 30 ? y + 20 : y - 10}" class="mo" font-size="12" fill="${C.ink}" text-anchor="end">${m}th</text></g>`;
   }).join("");
   const ex = r1(X(n)), ey = r1(Y(total));
 
