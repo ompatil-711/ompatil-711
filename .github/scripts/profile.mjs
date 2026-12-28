@@ -16,7 +16,7 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 const PROFILE = {
   name: "Om Patil",
   role: "Full-stack software developer.",
-  now: "Junior Software Developer at JoinWith",
+  now: "Junior Full Stack Developer at JoinWith",,
   place: "Nagpur, India",
   coords: "21.15°N 79.09°E",
   spec: [
@@ -35,7 +35,7 @@ const PROFILE = {
   ],
   // Newest first. now: true marks the current role.
   log: [
-    { when: "2026.06 — now", what: "Junior Software Developer", where: "JoinWith · Nagpur, onsite", now: true },
+    { when: "2026.06 — now", what: "Junior Full Stack Developer", where: "JoinWith · Nagpur, onsite", now: true },
     { when: "2026.03 — 06", what: "Full Stack Developer Intern", where: "JoinWith · remote" },
   ],
   // One row per layer: [layer, main tools, also use]. Keep main to four or fewer so it fits its column.
