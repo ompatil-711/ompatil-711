@@ -13,6 +13,7 @@ Most days that means **React and TypeScript** on the front, **Node.js and Postgr
 The problems I enjoy most are where systems meet: a request that arrives twice, a worker
 that restarts halfway through a job, a secret that should never reach a log.
 
+
 <br />
 
 <img src="assets/s-work.svg" width="100%" alt="01 Selected work" />
